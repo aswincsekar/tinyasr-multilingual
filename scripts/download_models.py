@@ -9,7 +9,7 @@ import shutil
 
 from huggingface_hub import hf_hub_download
 
-FT_REPO = "aswincsekar/tinyasr-talkshow-multilingual"
+FT_REPO = "aswincsekar/tinyasr-multilingual"
 STOCK_REPO = "TelegramMessenger/TinyASR"
 
 FT_PACKS = ["ta-te-kn-ml", "en-es-it-pt", "hi-mr-ur"]
@@ -33,7 +33,7 @@ def download_and_gunzip(repo_id: str, remote_path: str, out_path: Path, force: b
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Download TinyASR Talk-Show Multilingual packs")
+    p = argparse.ArgumentParser(description="Download TinyASR Multilingual packs")
     p.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parent.parent / "models")
     p.add_argument("--force", action="store_true", help="Re-download and overwrite existing files")
     args = p.parse_args()

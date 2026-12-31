@@ -1,8 +1,8 @@
-# TinyASR Talk-Show Multilingual
+# TinyASR Multilingual
 
 **Fine-tuned INT4 drop-in packs, native Rust streaming/LID patches, training recipes, and real-time CPU streaming demo** for [`TelegramMessenger/TinyASR`](https://huggingface.co/TelegramMessenger/TinyASR).
 
-- **HuggingFace Weights:** https://huggingface.co/aswincsekar/tinyasr-talkshow-multilingual
+- **HuggingFace Weights:** https://huggingface.co/aswincsekar/tinyasr-multilingual
 - **Size & Speed:** `~37–43 MB` INT4 per pack, `0%` GPU, real-time CPU streaming (~100x RT on Apple Silicon)
 - **Languages Improved:** Tamil (`ta`), Telugu (`te`), Kannada (`kn`), Malayalam (`ml`), Hindi (`hi`), English (`en`), Spanish (`es`) — with **zero forgetting** across all 11 languages on FLEURS (beating stock on **8 of 11** FLEURS test sets!) and **`0/16` silence hallucinations** on every pack.
 
@@ -72,7 +72,7 @@ chmod +x scripts/setup_runtime.sh
 ```
 
 ### 3. Download fine-tuned INT4 packs + VAD / TinyLID / TinyPar
-Pulls the 3 fine-tuned packs from [`aswincsekar/tinyasr-talkshow-multilingual`](https://huggingface.co/aswincsekar/tinyasr-talkshow-multilingual) and companion stock assets (`silero_vad.onnx`, `tinylid.bin`, `tinypar.tpar`, `fr-de.tzf`) from `TelegramMessenger/TinyASR` into `./models/`:
+Pulls the 3 fine-tuned packs from [`aswincsekar/tinyasr-multilingual`](https://huggingface.co/aswincsekar/tinyasr-multilingual) and companion stock assets (`silero_vad.onnx`, `tinylid.bin`, `tinypar.tpar`, `fr-de.tzf`) from `TelegramMessenger/TinyASR` into `./models/`:
 ```bash
 python3 scripts/download_models.py
 ```
