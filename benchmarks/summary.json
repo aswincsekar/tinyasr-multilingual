@@ -1,0 +1,1137 @@
+{
+  "ta-te-kn-ml": {
+    "winner": "wiseft_a55 (0.55 * QAT_ckpt3000 + 0.45 * stock, INT4)",
+    "stock": {
+      "tzf": "ta-te-kn-ml.tzf",
+      "elapsed_sec": 184.1,
+      "yt_blind": {
+        "ta": {
+          "clips": 177,
+          "empty": 1,
+          "cer": 15.94,
+          "wer": 32.6
+        },
+        "te": {
+          "clips": 127,
+          "empty": 1,
+          "cer": 25.66,
+          "wer": 45.73
+        },
+        "kn": {
+          "clips": 188,
+          "empty": 7,
+          "cer": 25.95,
+          "wer": 46.28
+        },
+        "ml": {
+          "clips": 196,
+          "empty": 20,
+          "cer": 22.11,
+          "wer": 41.32
+        }
+      },
+      "yt_by_video": {
+        "ta": {
+          "1krGogBYL8s": {
+            "clips": 61,
+            "empty": 0,
+            "cer": 21.79,
+            "wer": 41.57
+          },
+          "O7VF3iQ46Cc": {
+            "clips": 60,
+            "empty": 0,
+            "cer": 15.45,
+            "wer": 29.22
+          },
+          "yRPdPWek2Cs": {
+            "clips": 56,
+            "empty": 1,
+            "cer": 11.83,
+            "wer": 28.14
+          }
+        },
+        "te": {
+          "GV31siHHb2A": {
+            "clips": 60,
+            "empty": 0,
+            "cer": 16.95,
+            "wer": 35.67
+          },
+          "bmjeeSlaEd4": {
+            "clips": 67,
+            "empty": 1,
+            "cer": 33.43,
+            "wer": 53.38
+          }
+        },
+        "kn": {
+          "1tHw-88hytA": {
+            "clips": 60,
+            "empty": 4,
+            "cer": 38.03,
+            "wer": 59.49
+          },
+          "9S7o1bVOhQQ": {
+            "clips": 61,
+            "empty": 0,
+            "cer": 20.14,
+            "wer": 43.65
+          },
+          "gso7pqwbTFI": {
+            "clips": 67,
+            "empty": 3,
+            "cer": 21.12,
+            "wer": 35.86
+          }
+        },
+        "ml": {
+          "UeZTtB3110M": {
+            "clips": 50,
+            "empty": 1,
+            "cer": 9.24,
+            "wer": 23.98
+          },
+          "qIVDh3ah6Ec": {
+            "clips": 75,
+            "empty": 5,
+            "cer": 24.68,
+            "wer": 45.07
+          },
+          "vuAml5Xtba8": {
+            "clips": 71,
+            "empty": 14,
+            "cer": 45.6,
+            "wer": 63.08
+          }
+        }
+      },
+      "fleurs_test": {
+        "ta": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 7.23,
+          "wer": 25.12
+        },
+        "te": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 5.66,
+          "wer": 22.68
+        },
+        "kn": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 4.51,
+          "wer": 19.04
+        },
+        "ml": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 3.94,
+          "wer": 20.16
+        }
+      },
+      "silence_hallucinations": 0
+    },
+    "finetuned": {
+      "tzf": "ta-te-kn-ml_a55.tzf",
+      "elapsed_sec": 182.3,
+      "yt_blind": {
+        "ta": {
+          "clips": 177,
+          "empty": 0,
+          "cer": 8.85,
+          "wer": 23.82
+        },
+        "te": {
+          "clips": 127,
+          "empty": 0,
+          "cer": 16.15,
+          "wer": 34.32
+        },
+        "kn": {
+          "clips": 188,
+          "empty": 1,
+          "cer": 12.54,
+          "wer": 30.64
+        },
+        "ml": {
+          "clips": 196,
+          "empty": 7,
+          "cer": 16.97,
+          "wer": 37.95
+        }
+      },
+      "yt_by_video": {
+        "ta": {
+          "1krGogBYL8s": {
+            "clips": 61,
+            "empty": 0,
+            "cer": 12.82,
+            "wer": 27.53
+          },
+          "O7VF3iQ46Cc": {
+            "clips": 60,
+            "empty": 0,
+            "cer": 7.22,
+            "wer": 21.16
+          },
+          "yRPdPWek2Cs": {
+            "clips": 56,
+            "empty": 0,
+            "cer": 7.38,
+            "wer": 23.32
+          }
+        },
+        "te": {
+          "GV31siHHb2A": {
+            "clips": 60,
+            "empty": 0,
+            "cer": 9.7,
+            "wer": 26.03
+          },
+          "bmjeeSlaEd4": {
+            "clips": 67,
+            "empty": 0,
+            "cer": 21.91,
+            "wer": 40.63
+          }
+        },
+        "kn": {
+          "1tHw-88hytA": {
+            "clips": 60,
+            "empty": 1,
+            "cer": 14.54,
+            "wer": 33.21
+          },
+          "9S7o1bVOhQQ": {
+            "clips": 61,
+            "empty": 0,
+            "cer": 12.41,
+            "wer": 32.23
+          },
+          "gso7pqwbTFI": {
+            "clips": 67,
+            "empty": 0,
+            "cer": 10.98,
+            "wer": 26.64
+          }
+        },
+        "ml": {
+          "UeZTtB3110M": {
+            "clips": 50,
+            "empty": 0,
+            "cer": 5.28,
+            "wer": 21.3
+          },
+          "qIVDh3ah6Ec": {
+            "clips": 75,
+            "empty": 2,
+            "cer": 18.23,
+            "wer": 39.76
+          },
+          "vuAml5Xtba8": {
+            "clips": 71,
+            "empty": 5,
+            "cer": 40.85,
+            "wer": 62.84
+          }
+        }
+      },
+      "fleurs_test": {
+        "ta": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 7.26,
+          "wer": 26.04
+        },
+        "te": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 5.0,
+          "wer": 20.63
+        },
+        "kn": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 3.65,
+          "wer": 17.67
+        },
+        "ml": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 3.64,
+          "wer": 20.53
+        }
+      },
+      "silence_hallucinations": 0
+    },
+    "ablation_ft_100": {
+      "tzf": "ta-te-kn-ml.tzf",
+      "elapsed_sec": 182.5,
+      "yt_blind": {
+        "ta": {
+          "clips": 177,
+          "empty": 0,
+          "cer": 10.14,
+          "wer": 27.56
+        },
+        "te": {
+          "clips": 127,
+          "empty": 0,
+          "cer": 20.15,
+          "wer": 41.84
+        },
+        "kn": {
+          "clips": 188,
+          "empty": 1,
+          "cer": 14.71,
+          "wer": 34.9
+        },
+        "ml": {
+          "clips": 196,
+          "empty": 6,
+          "cer": 22.51,
+          "wer": 46.07
+        }
+      },
+      "yt_by_video": {
+        "ta": {
+          "1krGogBYL8s": {
+            "clips": 61,
+            "empty": 0,
+            "cer": 14.38,
+            "wer": 33.15
+          },
+          "O7VF3iQ46Cc": {
+            "clips": 60,
+            "empty": 0,
+            "cer": 6.98,
+            "wer": 21.63
+          },
+          "yRPdPWek2Cs": {
+            "clips": 56,
+            "empty": 0,
+            "cer": 10.01,
+            "wer": 28.84
+          }
+        },
+        "te": {
+          "GV31siHHb2A": {
+            "clips": 60,
+            "empty": 0,
+            "cer": 13.19,
+            "wer": 35.04
+          },
+          "bmjeeSlaEd4": {
+            "clips": 67,
+            "empty": 0,
+            "cer": 26.37,
+            "wer": 47.0
+          }
+        },
+        "kn": {
+          "1tHw-88hytA": {
+            "clips": 60,
+            "empty": 1,
+            "cer": 15.74,
+            "wer": 35.27
+          },
+          "9S7o1bVOhQQ": {
+            "clips": 61,
+            "empty": 0,
+            "cer": 14.08,
+            "wer": 34.86
+          },
+          "gso7pqwbTFI": {
+            "clips": 67,
+            "empty": 0,
+            "cer": 14.42,
+            "wer": 34.58
+          }
+        },
+        "ml": {
+          "UeZTtB3110M": {
+            "clips": 50,
+            "empty": 1,
+            "cer": 9.67,
+            "wer": 28.77
+          },
+          "qIVDh3ah6Ec": {
+            "clips": 75,
+            "empty": 2,
+            "cer": 25.65,
+            "wer": 49.94
+          },
+          "vuAml5Xtba8": {
+            "clips": 71,
+            "empty": 3,
+            "cer": 44.56,
+            "wer": 67.48
+          }
+        }
+      },
+      "fleurs_test": {
+        "ta": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 9.43,
+          "wer": 33.29
+        },
+        "te": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 7.24,
+          "wer": 25.44
+        },
+        "kn": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 5.31,
+          "wer": 22.28
+        },
+        "ml": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 5.6,
+          "wer": 28.2
+        }
+      },
+      "silence_hallucinations": 0
+    },
+    "ablation_wiseft_a70": {
+      "tzf": "ta-te-kn-ml_a70.tzf",
+      "elapsed_sec": 181.9,
+      "yt_blind": {
+        "ta": {
+          "clips": 177,
+          "empty": 0,
+          "cer": 8.42,
+          "wer": 23.82
+        },
+        "te": {
+          "clips": 127,
+          "empty": 0,
+          "cer": 16.6,
+          "wer": 35.41
+        },
+        "kn": {
+          "clips": 188,
+          "empty": 1,
+          "cer": 12.61,
+          "wer": 30.76
+        },
+        "ml": {
+          "clips": 196,
+          "empty": 8,
+          "cer": 18.56,
+          "wer": 40.13
+        }
+      },
+      "yt_by_video": {
+        "ta": {
+          "1krGogBYL8s": {
+            "clips": 61,
+            "empty": 0,
+            "cer": 12.31,
+            "wer": 27.53
+          },
+          "O7VF3iQ46Cc": {
+            "clips": 60,
+            "empty": 0,
+            "cer": 6.14,
+            "wer": 20.21
+          },
+          "yRPdPWek2Cs": {
+            "clips": 56,
+            "empty": 0,
+            "cer": 7.68,
+            "wer": 24.32
+          }
+        },
+        "te": {
+          "GV31siHHb2A": {
+            "clips": 60,
+            "empty": 0,
+            "cer": 9.86,
+            "wer": 27.28
+          },
+          "bmjeeSlaEd4": {
+            "clips": 67,
+            "empty": 0,
+            "cer": 22.61,
+            "wer": 41.58
+          }
+        },
+        "kn": {
+          "1tHw-88hytA": {
+            "clips": 60,
+            "empty": 1,
+            "cer": 14.09,
+            "wer": 32.46
+          },
+          "9S7o1bVOhQQ": {
+            "clips": 61,
+            "empty": 0,
+            "cer": 12.33,
+            "wer": 31.05
+          },
+          "gso7pqwbTFI": {
+            "clips": 67,
+            "empty": 0,
+            "cer": 11.61,
+            "wer": 28.83
+          }
+        },
+        "ml": {
+          "UeZTtB3110M": {
+            "clips": 50,
+            "empty": 0,
+            "cer": 5.09,
+            "wer": 20.45
+          },
+          "qIVDh3ah6Ec": {
+            "clips": 75,
+            "empty": 3,
+            "cer": 20.66,
+            "wer": 43.74
+          },
+          "vuAml5Xtba8": {
+            "clips": 71,
+            "empty": 5,
+            "cer": 44.59,
+            "wer": 66.26
+          }
+        }
+      },
+      "fleurs_test": {
+        "ta": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 7.73,
+          "wer": 28.05
+        },
+        "te": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 5.65,
+          "wer": 21.16
+        },
+        "kn": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 3.71,
+          "wer": 17.11
+        },
+        "ml": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 3.84,
+          "wer": 20.72
+        }
+      },
+      "silence_hallucinations": 0
+    }
+  },
+  "en-es-it-pt": {
+    "winner": "ft_qat (INT4 QAT)",
+    "stock": {
+      "tzf": "en-es-it-pt.tzf",
+      "elapsed_sec": 68.0,
+      "yt_blind": {
+        "es": {
+          "clips": 113,
+          "empty": 1,
+          "cer": 7.32,
+          "wer": 11.89
+        },
+        "en": {
+          "clips": 274,
+          "empty": 2,
+          "cer": 7.2,
+          "wer": 10.86
+        }
+      },
+      "yt_by_video": {
+        "es": {
+          "LPtz1zNtx70": {
+            "clips": 61,
+            "empty": 0,
+            "cer": 10.05,
+            "wer": 16.07
+          },
+          "nUjnCQsi_Ws": {
+            "clips": 52,
+            "empty": 1,
+            "cer": 3.92,
+            "wer": 6.89
+          }
+        },
+        "en": {
+          "0NE89Nzfk20": {
+            "clips": 52,
+            "empty": 0,
+            "cer": 6.46,
+            "wer": 9.79
+          },
+          "5xiwFJrpGb4": {
+            "clips": 54,
+            "empty": 0,
+            "cer": 8.33,
+            "wer": 13.75
+          },
+          "RRV_qauW6zg": {
+            "clips": 53,
+            "empty": 0,
+            "cer": 6.38,
+            "wer": 10.08
+          },
+          "mc9WVVAUQGE": {
+            "clips": 64,
+            "empty": 2,
+            "cer": 10.15,
+            "wer": 13.1
+          },
+          "w4rG5GY9IlA": {
+            "clips": 51,
+            "empty": 0,
+            "cer": 4.62,
+            "wer": 7.3
+          }
+        }
+      },
+      "fleurs_test": {
+        "en": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 4.57,
+          "wer": 8.99
+        },
+        "es": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 2.13,
+          "wer": 5.68
+        },
+        "it": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 1.73,
+          "wer": 5.68
+        },
+        "pt": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 2.93,
+          "wer": 7.42
+        }
+      },
+      "silence_hallucinations": 0
+    },
+    "finetuned": {
+      "tzf": "en-es-it-pt.tzf",
+      "elapsed_sec": 67.8,
+      "yt_blind": {
+        "es": {
+          "clips": 113,
+          "empty": 0,
+          "cer": 6.27,
+          "wer": 11.31
+        },
+        "en": {
+          "clips": 274,
+          "empty": 0,
+          "cer": 4.98,
+          "wer": 8.02
+        }
+      },
+      "yt_by_video": {
+        "es": {
+          "LPtz1zNtx70": {
+            "clips": 61,
+            "empty": 0,
+            "cer": 8.6,
+            "wer": 15.07
+          },
+          "nUjnCQsi_Ws": {
+            "clips": 52,
+            "empty": 0,
+            "cer": 3.37,
+            "wer": 6.82
+          }
+        },
+        "en": {
+          "0NE89Nzfk20": {
+            "clips": 52,
+            "empty": 0,
+            "cer": 3.83,
+            "wer": 6.3
+          },
+          "5xiwFJrpGb4": {
+            "clips": 54,
+            "empty": 0,
+            "cer": 6.67,
+            "wer": 11.08
+          },
+          "RRV_qauW6zg": {
+            "clips": 53,
+            "empty": 0,
+            "cer": 4.81,
+            "wer": 8.49
+          },
+          "mc9WVVAUQGE": {
+            "clips": 64,
+            "empty": 0,
+            "cer": 7.35,
+            "wer": 9.67
+          },
+          "w4rG5GY9IlA": {
+            "clips": 51,
+            "empty": 0,
+            "cer": 2.26,
+            "wer": 4.5
+          }
+        }
+      },
+      "fleurs_test": {
+        "en": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 3.96,
+          "wer": 9.83
+        },
+        "es": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 1.94,
+          "wer": 5.68
+        },
+        "it": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 1.53,
+          "wer": 5.43
+        },
+        "pt": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 2.97,
+          "wer": 8.19
+        }
+      },
+      "silence_hallucinations": 0
+    },
+    "ablation_ft_ptq": {
+      "tzf": "en-es-it-pt_ptq.tzf",
+      "elapsed_sec": 68.0,
+      "yt_blind": {
+        "es": {
+          "clips": 113,
+          "empty": 0,
+          "cer": 6.31,
+          "wer": 11.28
+        },
+        "en": {
+          "clips": 274,
+          "empty": 1,
+          "cer": 5.09,
+          "wer": 8.32
+        }
+      },
+      "yt_by_video": {
+        "es": {
+          "LPtz1zNtx70": {
+            "clips": 61,
+            "empty": 0,
+            "cer": 8.82,
+            "wer": 15.07
+          },
+          "nUjnCQsi_Ws": {
+            "clips": 52,
+            "empty": 0,
+            "cer": 3.2,
+            "wer": 6.75
+          }
+        },
+        "en": {
+          "0NE89Nzfk20": {
+            "clips": 52,
+            "empty": 0,
+            "cer": 3.83,
+            "wer": 6.57
+          },
+          "5xiwFJrpGb4": {
+            "clips": 54,
+            "empty": 0,
+            "cer": 6.38,
+            "wer": 11.0
+          },
+          "RRV_qauW6zg": {
+            "clips": 53,
+            "empty": 1,
+            "cer": 5.81,
+            "wer": 9.5
+          },
+          "mc9WVVAUQGE": {
+            "clips": 64,
+            "empty": 0,
+            "cer": 7.18,
+            "wer": 9.52
+          },
+          "w4rG5GY9IlA": {
+            "clips": 51,
+            "empty": 0,
+            "cer": 2.33,
+            "wer": 5.05
+          }
+        }
+      },
+      "fleurs_test": {
+        "en": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 4.04,
+          "wer": 9.6
+        },
+        "es": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 1.95,
+          "wer": 5.68
+        },
+        "it": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 1.58,
+          "wer": 5.68
+        },
+        "pt": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 2.94,
+          "wer": 7.99
+        }
+      },
+      "silence_hallucinations": 0
+    }
+  },
+  "hi-mr-ur": {
+    "winner": "ft_ptq (Float-Soup INT4 PTQ)",
+    "stock": {
+      "tzf": "hi-mr-ur.tzf",
+      "elapsed_sec": 58.0,
+      "yt_blind": {
+        "hi": {
+          "clips": 187,
+          "empty": 1,
+          "cer": 35.1,
+          "wer": 38.14
+        }
+      },
+      "yt_by_video": {
+        "hi": {
+          "UlrN4KmbdP4": {
+            "clips": 66,
+            "empty": 1,
+            "cer": 22.77,
+            "wer": 29.99
+          },
+          "fHBR1j1kJ1I": {
+            "clips": 72,
+            "empty": 0,
+            "cer": 56.99,
+            "wer": 58.5
+          },
+          "kwL7qIgmyqY": {
+            "clips": 49,
+            "empty": 0,
+            "cer": 24.37,
+            "wer": 24.3
+          }
+        }
+      },
+      "fleurs_test": {
+        "hi": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 7.5,
+          "wer": 12.94
+        },
+        "mr": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 9.61,
+          "wer": 22.41
+        },
+        "ur": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 6.5,
+          "wer": 19.38
+        }
+      },
+      "silence_hallucinations": 0
+    },
+    "finetuned": {
+      "tzf": "hi-mr-ur_ptq.tzf",
+      "elapsed_sec": 57.3,
+      "yt_blind": {
+        "hi": {
+          "clips": 187,
+          "empty": 3,
+          "cer": 30.33,
+          "wer": 36.63
+        }
+      },
+      "yt_by_video": {
+        "hi": {
+          "UlrN4KmbdP4": {
+            "clips": 66,
+            "empty": 0,
+            "cer": 24.96,
+            "wer": 32.48
+          },
+          "fHBR1j1kJ1I": {
+            "clips": 72,
+            "empty": 2,
+            "cer": 46.63,
+            "wer": 52.99
+          },
+          "kwL7qIgmyqY": {
+            "clips": 49,
+            "empty": 1,
+            "cer": 18.1,
+            "wer": 22.75
+          }
+        }
+      },
+      "fleurs_test": {
+        "hi": {
+          "clips": 100,
+          "empty": 1,
+          "cer": 5.61,
+          "wer": 12.24
+        },
+        "mr": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 8.95,
+          "wer": 22.51
+        },
+        "ur": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 7.06,
+          "wer": 19.82
+        }
+      },
+      "silence_hallucinations": 0
+    },
+    "ablation_wiseft_a75": {
+      "tzf": "hi-mr-ur_a75.tzf",
+      "elapsed_sec": 58.8,
+      "yt_blind": {
+        "hi": {
+          "clips": 187,
+          "empty": 2,
+          "cer": 32.39,
+          "wer": 36.91
+        }
+      },
+      "yt_by_video": {
+        "hi": {
+          "UlrN4KmbdP4": {
+            "clips": 66,
+            "empty": 1,
+            "cer": 22.77,
+            "wer": 29.99
+          },
+          "fHBR1j1kJ1I": {
+            "clips": 72,
+            "empty": 0,
+            "cer": 54.56,
+            "wer": 57.48
+          },
+          "kwL7qIgmyqY": {
+            "clips": 49,
+            "empty": 1,
+            "cer": 18.35,
+            "wer": 21.43
+          }
+        }
+      },
+      "fleurs_test": {
+        "hi": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 6.96,
+          "wer": 13.6
+        },
+        "mr": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 8.38,
+          "wer": 21.93
+        },
+        "ur": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 6.34,
+          "wer": 19.09
+        }
+      },
+      "silence_hallucinations": 0
+    }
+  },
+  "fr-de": {
+    "winner": "stock_retained (not shipped; negative result documented)",
+    "stock": {
+      "tzf": "fr-de.tzf",
+      "elapsed_sec": 41.1,
+      "yt_blind": {
+        "fr": {
+          "clips": 197,
+          "empty": 3,
+          "cer": 10.78,
+          "wer": 14.85
+        }
+      },
+      "yt_by_video": {
+        "fr": {
+          "3Z6HnUJ3hcw": {
+            "clips": 63,
+            "empty": 0,
+            "cer": 6.67,
+            "wer": 9.71
+          },
+          "_jbtiKODuuI": {
+            "clips": 69,
+            "empty": 0,
+            "cer": 13.32,
+            "wer": 19.17
+          },
+          "kNpHok0CS5o": {
+            "clips": 65,
+            "empty": 3,
+            "cer": 12.49,
+            "wer": 15.61
+          }
+        }
+      },
+      "fleurs_test": {
+        "fr": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 3.92,
+          "wer": 10.09
+        },
+        "de": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 2.5,
+          "wer": 9.19
+        }
+      },
+      "silence_hallucinations": 0
+    },
+    "best_attempt_v8_wiseft_a50": {
+      "tzf": "fr-de_v8_a50.tzf",
+      "elapsed_sec": 40.7,
+      "yt_blind": {
+        "fr": {
+          "clips": 197,
+          "empty": 3,
+          "cer": 11.31,
+          "wer": 15.25
+        }
+      },
+      "yt_by_video": {
+        "fr": {
+          "3Z6HnUJ3hcw": {
+            "clips": 63,
+            "empty": 0,
+            "cer": 6.91,
+            "wer": 9.87
+          },
+          "_jbtiKODuuI": {
+            "clips": 69,
+            "empty": 0,
+            "cer": 14.45,
+            "wer": 20.1
+          },
+          "kNpHok0CS5o": {
+            "clips": 65,
+            "empty": 3,
+            "cer": 12.79,
+            "wer": 15.71
+          }
+        }
+      },
+      "fleurs_test": {
+        "fr": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 4.09,
+          "wer": 10.35
+        },
+        "de": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 2.58,
+          "wer": 8.96
+        }
+      },
+      "silence_hallucinations": 0
+    },
+    "best_attempt_v9_wiseft_a50": {
+      "tzf": "fr-de_v9_a50.tzf",
+      "elapsed_sec": 41.4,
+      "yt_blind": {
+        "fr": {
+          "clips": 197,
+          "empty": 4,
+          "cer": 11.49,
+          "wer": 15.37
+        }
+      },
+      "yt_by_video": {
+        "fr": {
+          "3Z6HnUJ3hcw": {
+            "clips": 63,
+            "empty": 1,
+            "cer": 7.29,
+            "wer": 10.2
+          },
+          "_jbtiKODuuI": {
+            "clips": 69,
+            "empty": 0,
+            "cer": 14.69,
+            "wer": 20.26
+          },
+          "kNpHok0CS5o": {
+            "clips": 65,
+            "empty": 3,
+            "cer": 12.72,
+            "wer": 15.61
+          }
+        }
+      },
+      "fleurs_test": {
+        "fr": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 4.03,
+          "wer": 10.24
+        },
+        "de": {
+          "clips": 100,
+          "empty": 0,
+          "cer": 2.56,
+          "wer": 8.92
+        }
+      },
+      "silence_hallucinations": 0
+    }
+  }
+}

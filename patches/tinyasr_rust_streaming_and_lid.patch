@@ -1,0 +1,232 @@
+diff --git a/src/ffi.rs b/src/ffi.rs
+index 4d4f8cc..d78a533 100644
+--- a/src/ffi.rs
++++ b/src/ffi.rs
+@@ -602,6 +602,48 @@ pub unsafe extern "C" fn tinyasr_file_free(f: *mut CFile) {
+     }
+ }
+ 
++#[repr(C)]
++pub struct CLangScore {
++    pub total_logp: f32,
++    pub tok_logp: f32,
++    pub blank_logp: f32,
++    pub tok_count: u32,
++    pub blank_count: u32,
++    pub frames: u32,
++}
++
++/// Fast greedy full-context log-probability score of `pcm` (16 kHz mono f32) under `lang` in `m`.
++/// Returns 1 on success, 0 if audio is too short or `lang` not found, -1 on null pointer.
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn tinyasr_score_lang(
++    m: *const Models,
++    lang: *const c_char,
++    pcm: *const f32,
++    n: usize,
++    out: *mut CLangScore,
++) -> i32 {
++    let Some(m) = (unsafe { m.as_ref() }) else {
++        return -1;
++    };
++    if out.is_null() {
++        return -1;
++    }
++    let code = unsafe { text(lang) };
++    let codes: Vec<&str> = m.asr.langs.iter().map(|l| l.code.as_str()).collect();
++    let Ok(li) = crate::one_lang(&codes, code) else {
++        return 0;
++    };
++    let audio = unsafe { samples(pcm, n) };
++    let score = m.with_threads(|| m.asr.score_lang(audio, li));
++    let Some((total_logp, tok_logp, blank_logp, tok_count, blank_count, frames)) = score else {
++        return 0;
++    };
++    unsafe {
++        *out = CLangScore { total_logp, tok_logp, blank_logp, tok_count, blank_count, frames };
++    }
++    1
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+diff --git a/src/model.rs b/src/model.rs
+index d9b2588..cbfac66 100644
+--- a/src/model.rs
++++ b/src/model.rs
+@@ -2493,6 +2493,88 @@ impl Model {
+         self.head.is_some()
+     }
+ 
++    /// Score how well `audio` (16 kHz mono f32) matches `lang` via a fast greedy full-context pass.
++    /// Returns `(total_logp, tok_logp, blank_logp, tok_count, blank_count, frames)` where `total_logp`
++    /// sums token/blank (and TDT duration) log-probabilities over the greedy path.
++    pub fn score_lang(&self, audio: &[f32], lang: usize) -> Option<(f32, f32, f32, u32, u32, u32)> {
++        let (enc, te) = self.encode_audio(audio, lang)?;
++        if te == 0 || lang >= self.joiner.out.len() {
++            return None;
++        }
++        let ep = self.joiner.enc.apply(&enc, te);
++        let jd = self.joiner.enc.n();
++        let (out, ids) = &self.joiner.out[lang];
++        let mut dec = Decoding::new(self, lang);
++        let mut h = vec![0.0; jd];
++        let mut total_logp = 0.0f32;
++        let mut tok_logp = 0.0f32;
++        let mut blank_logp = 0.0f32;
++        let mut tok_count = 0u32;
++        let mut blank_count = 0u32;
++        if let Some(dur) = &self.dur {
++            let argmax = |v: &[f32], from: usize| (from..v.len()).fold(from, |a, j| if v[j] > v[a] { j } else { a });
++            let mut i = 0usize;
++            while i < te {
++                let e = &ep[i * jd..(i + 1) * jd];
++                crate::kernels::vector(#[inline(always)] || h.iter_mut().zip(e).zip(&dec.out).for_each(|((v, e), o)| *v = tanh(e + o)));
++                let logit = out.apply(&h, 1);
++                let dl = dur.apply(&h, 1);
++                let best = argmax(&logit, 0);
++                let m = logit[best];
++                let lse = crate::kernels::log_sum_exp(&logit, m);
++                let lp = m - lse;
++                let id = ids[best];
++                let dm_all = dl.iter().cloned().fold(f32::MIN, f32::max);
++                let dlse = crate::kernels::log_sum_exp(&dl, dm_all);
++                let mut d;
++                if id == 0 {
++                    d = argmax(&dl, 1);
++                    let lp_dur = dl[d] - dlse;
++                    blank_logp += lp;
++                    total_logp += lp + lp_dur;
++                    blank_count += 1;
++                    dec.run = 0;
++                } else {
++                    d = argmax(&dl, 0);
++                    let lp_dur = dl[d] - dlse;
++                    tok_logp += lp;
++                    total_logp += lp + lp_dur;
++                    tok_count += 1;
++                    self.advance(&mut dec, id);
++                    dec.run = if d == 0 { dec.run + 1 } else { 0 };
++                    if dec.run >= TDT_MAX_SYM {
++                        d = 1;
++                        dec.run = 0;
++                    }
++                }
++                i += d;
++            }
++        } else {
++            for i in 0..te {
++                for _ in 0..max_symbols() {
++                    let e = &ep[i * jd..(i + 1) * jd];
++                    crate::kernels::vector(#[inline(always)] || h.iter_mut().zip(e).zip(&dec.out).for_each(|((v, e), o)| *v = tanh(e + o)));
++                    let logit = out.apply(&h, 1);
++                    let (best, &m) = logit.iter().enumerate().fold((0, &f32::MIN), |a, b| if b.1 > a.1 { b } else { a });
++                    let lse = crate::kernels::log_sum_exp(&logit, m);
++                    let lp = m - lse;
++                    let id = ids[best];
++                    if id == 0 {
++                        blank_logp += lp;
++                        total_logp += lp;
++                        blank_count += 1;
++                        break;
++                    }
++                    tok_logp += lp;
++                    total_logp += lp;
++                    tok_count += 1;
++                    self.advance(&mut dec, id);
++                }
++            }
++        }
++        Some((total_logp, tok_logp, blank_logp, tok_count, blank_count, te as u32))
++    }
++
+     pub fn stream(&self, lang: usize) -> Stream<'_> {
+         Stream::new(self, lang)
+     }
+diff --git a/src/session.rs b/src/session.rs
+index 21ba657..1a4e5ff 100644
+--- a/src/session.rs
++++ b/src/session.rs
+@@ -206,6 +206,11 @@ impl<'m> Session<'m> {
+             self.stream.finish();
+         }
+         self.redecode(true);
++        // Salvage any trailing words the streaming pass heard that the full pass missed
++        let o0 = self.open0 as f64 / SR as f64;
++        let after = self.open.last().map_or(o0, |w| w.te + 0.04);
++        let extra: Vec<W> = self.stream_words().into_iter().filter(|w| w.t >= after && w.t >= o0).collect();
++        self.open.extend(extra);
+         self.close_last();
+         self.commit(true);
+         self.stoks.clear();
+@@ -378,12 +383,18 @@ impl<'m> Session<'m> {
+         let mult = if self.skip_stream { 1.5 } else if self.opt.low_cpu { 3.0 } else { 2.0 };
+         self.gap = mult * secs * SR as f64;
+         // output frames are 40 ms = one input frame: back to the original timeline
+-        let tk: Vec<Token> = tk.iter().map(|t| Token { frame: map[(t.frame as usize).min(map.len() - 1)] as u32, ..*t }).collect();
+-        let all = words(&self.m.asr.pieces, &tk, 0.0);
++        let map_words = |raw: &[Token]| -> Vec<W> {
++            let mapped: Vec<Token> = raw.iter().map(|t| Token { frame: map[(t.frame as usize).min(map.len() - 1)] as u32, ..*t }).collect();
++            let o0 = self.open0 as f64 / SR as f64 - 0.02;
++            words(&self.m.asr.pieces, &mapped, 0.0).into_iter().filter(|w| w.t >= o0).collect()
++        };
+         let prev = core::mem::take(&mut self.open);
+-        // the left context's own words are dropped
+-        let o0 = self.open0 as f64 / SR as f64 - 0.02;
+-        let mut open: Vec<W> = all.into_iter().filter(|w| w.t >= o0).collect();
++        let mut open: Vec<W> = map_words(&tk);
++        // Safety fallback: beam > 1 can collapse short or quiet utterances to all-blank; retry greedy beam=1!
++        if open.is_empty() && beam > 1 {
++            let tk1 = self.m.asr.full(&x, self.lang, 1, true, self.ctx_graph.as_ref());
++            open = map_words(&tk1);
++        }
+         // a re-decode never takes away words that two in a row wrote: if it wrote fewer words than the last one, those
+         // before its first word stay. A word only one of them wrote goes: over the first moments of a sound the model
+         // often guesses words nobody said, and the next re-decode, hearing more, writes others. One that writes nothing at
+@@ -469,14 +480,13 @@ impl<'m> Session<'m> {
+     /// The sentence is over (end of utterance): freeze the open text, words the re-decode did not give taken from the
+     /// stream; a dot is added if the model wrote none.
+     fn end_sentence(&mut self) {
+-        let p0 = self.pos - self.quiet * FR; // where the pause began
+         if self.full_dirty || self.full_at < self.pos - FR {
+             self.redecode(true);
+         }
+         let o0 = self.open0 as f64 / SR as f64;
+         let after = self.open.last().map_or(o0, |w| w.te + 0.04);
+-        let lim = p0 as f64 / SR as f64 + 0.5;
+-        let extra: Vec<W> = self.stream_words().into_iter().filter(|w| w.t >= after && w.t >= o0 && w.t < lim).collect();
++        let lim = self.pos as f64 / SR as f64;
++        let extra: Vec<W> = self.stream_words().into_iter().filter(|w| w.t >= after && w.t >= o0 && w.t <= lim).collect();
+         self.open.extend(extra);
+         self.spoke = false;
+         self.unfinished = false;
+@@ -521,9 +531,11 @@ impl<'m> Session<'m> {
+         f[..fr.len()].copy_from_slice(fr);
+         self.aud.extend_from_slice(&f);
+         self.pos += FR;
++        let mut stream_heard = false;
+         if !self.skip_stream {
+             let t0 = self.now();
+             let new = self.stream.accept(fr);
++            stream_heard = new.iter().any(|t| t.id != 12);
+             self.stoks.extend(new);
+             if let (Some(a), Some(b)) = (t0, self.now()) {
+                 self.stream_secs += b - a;
+@@ -544,7 +556,15 @@ impl<'m> Session<'m> {
+             self.vbuf.drain(..CHUNK);
+             self.v_on = p > vad_on || (self.v_on && p > vad_off);
+         }
+-        let voiced = self.v_on;
++        // If the streaming ASR emitted real speech tokens during quiet/whispered audio that Silero VAD missed,
++        // keep those recent frames marked voiced so compress() never crops them out of full-context redecodes!
++        if stream_heard && !self.v_on {
++            let back = self.vf.len().saturating_sub(10);
++            for v in &mut self.vf[back..] {
++                *v = true;
++            }
++        }
++        let voiced = self.v_on || stream_heard;
+         // end of utterance: the end-of-turn head at 0.24 s of silence (it was trained on 0-0.5 s of silence after the
+         // speech), from a second pass over the turn so far (<= 30 s); ended at P > 0.5, frozen at 0.48 s of silence so
+         // the re-decode hears the word's end (speech before that cancels it); a "no" is asked again at 0.48 s; or
